@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
-const REPO = 'https://github.com/waseem091/swarmingdots';
+// The repository is private for now, so a link to it 404s for every visitor. Set this back to
+// 'https://github.com/waseem091/swarmingdots' when it goes public, and the link returns.
+const REPO: string | null = null;
 
 const PAGES = [
   ['/text', 'text'],
@@ -49,12 +51,14 @@ export default function Nav() {
             {label}
           </NavLink>
         ))}
-        <a href={REPO} className="nav-link" target="_blank" rel="noopener noreferrer">
-          github
-          <svg viewBox="0 0 12 12" width="8" height="8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
-          </svg>
-        </a>
+        {REPO && (
+          <a href={REPO} className="nav-link" target="_blank" rel="noopener noreferrer">
+            github
+            <svg viewBox="0 0 12 12" width="8" height="8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
+            </svg>
+          </a>
+        )}
       </nav>
     </header>
   );
