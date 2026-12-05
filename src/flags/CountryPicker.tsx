@@ -15,9 +15,9 @@ const fold = (s: string) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase();
 
-type Props = { flags: FlagEntry[]; current?: string; onPick: (code: string) => void };
+type Props = { flags: FlagEntry[]; current?: string; onPick: (code: string) => void; autoFocus?: boolean; onClose?: () => void; compact?: boolean };
 
-export default function CountryPicker({ flags, current, onPick }: Props) {
+export default function CountryPicker({ flags, current, onPick, autoFocus, onClose, compact }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -88,7 +88,7 @@ export default function CountryPicker({ flags, current, onPick }: Props) {
   const optionId = (code: string) => `${listId}-${code}`;
 
   return (
-    <div className="flags-picker-box">
+    <div className={compact ? 'flags-picker-box is-compact' : 'flags-picker-box'}>
       {open && (
         <ul ref={listRef} className="flags-options" id={listId} role="listbox" aria-label="Countries">
           {shown.length ? (
@@ -137,8 +137,12 @@ export default function CountryPicker({ flags, current, onPick }: Props) {
           setActive(0);
           setOpen(true);
         }}
+        autoFocus={autoFocus}
         onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
+        onBlur={() => {
+          setOpen(false);
+          onClose?.();
+        }}
         onKeyDown={onKeyDown}
       />
     </div>

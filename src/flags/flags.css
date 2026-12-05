@@ -187,3 +187,62 @@
     animation: none;
   }
 }
+
+/* "morph between": two slots joined by a two-way arrow. */
+.morph-between {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.morph-between-title {
+  margin: 0;
+  font-size: 13px;
+  color: #737373;
+}
+
+.morph-between-row,
+.morph-slot-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.morph-arrow {
+  font-size: 18px;
+  color: #737373;
+}
+
+.morph-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 110px;
+  height: 36px;
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #0a0a0a;
+  cursor: pointer;
+}
+
+.morph-slot img {
+  width: 24px;
+  height: 16px;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.morph-slot-empty {
+  color: #a3a3a3;
+  letter-spacing: 0;
+}
+
+.flags-picker-box.is-compact {
+  width: 140px;
+}

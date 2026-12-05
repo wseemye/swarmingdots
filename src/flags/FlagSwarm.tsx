@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import DotSwarmText from '../text-swarm/DotSwarmText';
 import CountryPicker from './CountryPicker';
+import MorphBetween from './MorphBetween';
 import { painter, STRIDE, type DotPainter } from './dots';
 import { flags } from './list';
 import './flags.css';
@@ -171,6 +172,26 @@ const TITLE = 'Fun with Flags';
 export default function FlagSwarm() {
   const [code, setCode] = useState<string | null>(null);
   const flag = flags.find((f) => f.code === code) ?? null;
+  // "Morph between": two flags the page alternates between, one second after each has formed.
+  const [pair, setPair] = useState<[string | null, string | null]>([null, null]);
+  const [a, b] = pair;
+  useEffect(() => {
+    if (!a || !b) return;
+    let side = 0;
+    let timer = 0;
+    const step = () => {
+      setCode(side++ % 2 ? b : a);
+      // The swarm takes DURATION + STAGGER to form; then the flag holds for a second.
+      timer = window.setTimeout(step, reducedMotion() ? 1000 : DURATION + STAGGER + 1000);
+    };
+    step();
+    return () => clearTimeout(timer);
+  }, [a, b]);
+  // Picking a country by hand ends the loop.
+  const pickOne = (c: string) => {
+    setPair([null, null]);
+    setCode(c);
+  };
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -412,7 +433,8 @@ export default function FlagSwarm() {
         <p className="flags-name" aria-live="polite">
           {flag?.name ?? ''}
         </p>
-        <CountryPicker flags={flags} current={flag?.code} onPick={setCode} />
+        <CountryPicker flags={flags} current={flag?.code} onPick={pickOne} />
+        <MorphBetween flags={flags} pair={pair} onChange={setPair} />
       </div>
     </div>
   );
